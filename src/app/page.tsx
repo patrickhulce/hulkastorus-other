@@ -1,83 +1,172 @@
-import Image from "next/image";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cn } from '@/lib/utils'
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background">
+      {/* Top Navigation */}
+      <nav className="sticky top-0 border-b bg-background/95 backdrop-blur">
+        <div className="container flex h-16 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-xl font-bold">Hulkastorus</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <Button variant="ghost">Docs</Button>
+            <Button variant="ghost">Pricing</Button>
+            <Button variant="outline">Login</Button>
+            <Button>Get Beta</Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image aria-hidden src="/file.svg" alt="File icon" width={16} height={16} />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image aria-hidden src="/window.svg" alt="Window icon" width={16} height={16} />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image aria-hidden src="/globe.svg" alt="Globe icon" width={16} height={16} />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="container py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="text-5xl font-bold tracking-tight">
+            Dev-Friendly Cloud Storage, Hulk-Strong.
+          </h1>
+          <p className="mt-6 text-lg text-muted-foreground">
+            Instant public URLs & frictionless CLI/Python uploads — minus the SDK bloat.
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Button size="lg">Request an Invite</Button>
+            <Button size="lg" variant="outline">
+              Read the Docs
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Cards */}
+      <section className="container py-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: 'One-Command Share',
+              description: 'Ship files at Raptor speed; `hulk put` → link auto-copied & posted',
+              icon: '⚡',
+            },
+            {
+              title: 'Keyless Auth Flow',
+              description: 'Works with GitHub SSO/cloud IAM; zero keys in CI',
+              icon: '↻',
+            },
+            {
+              title: 'ML-Asset Ready',
+              description: 'Multipart uploads, content-addressed caching, integrity checks',
+              icon: '📦',
+            },
+          ].map((feature) => (
+            <Card key={feature.title}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span className="text-2xl">{feature.icon}</span>
+                  {feature.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>{feature.description}</CardDescription>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Code & Testimonial Section */}
+      <section className="container py-12">
+        <div className="grid gap-12 md:grid-cols-2">
+          <div className="rounded-lg border p-6">
+            <Tabs defaultValue="bash">
+              <TabsList>
+                <TabsTrigger value="bash">Bash</TabsTrigger>
+                <TabsTrigger value="python">Python</TabsTrigger>
+              </TabsList>
+              <TabsContent value="bash" className="mt-4">
+                <pre className="rounded bg-muted p-4 font-mono text-sm">
+                  $ hulk put model.ckpt\nhttps://hulk.st/or.us/abc123
+                </pre>
+              </TabsContent>
+              <TabsContent value="python" className="mt-4">
+                <pre className="rounded bg-muted p-4 font-mono text-sm">
+                  import hulk\nhulk.upload("model.ckpt")
+                </pre>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          <div className="space-y-4 rounded-lg border p-6">
+            <blockquote className="text-lg italic text-muted-foreground">
+              “We swapped S3 presign dance for Hulkastorus in an afternoon. Links just work.”
+            </blockquote>
+            <p className="font-medium">— ML Infra Lead, VFX Co.</p>
+            <Button className="w-full">Request Early Access</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Logo Carousel */}
+      <section className="container py-12">
+        <div className="flex gap-12 overflow-x-auto py-8">
+          {['Hooli', 'Pied Piper', 'Enron', 'Theranos'].map((company) => (
+            <div
+              key={company}
+              className="flex shrink-0 items-center text-2xl font-bold text-muted-foreground opacity-50"
+            >
+              {company}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="container py-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              name: 'Free',
+              price: '$0 (beta)',
+              storage: '10 GB',
+              bandwidth: '50 GB/mo',
+              cta: 'Get Free',
+            },
+            {
+              name: 'Pro',
+              price: '$0 (beta)',
+              storage: '1 TB',
+              bandwidth: '1 TB/mo',
+              cta: 'Join Waitlist',
+            },
+            {
+              name: 'Tres Commas',
+              price: '$0 (beta)',
+              storage: 'Unlimited',
+              bandwidth: 'Unlimited',
+              cta: 'Contact Sales',
+            },
+          ].map((plan) => (
+            <Card
+              key={plan.name}
+              className={cn(plan.name === 'Pro' && 'border-2 border-primary')}
+            >
+              <CardHeader>
+                <CardTitle>{plan.name}</CardTitle>
+                <CardDescription className="space-y-2">
+                  <div className="text-2xl font-bold text-foreground">{plan.price}</div>
+                  <div>Storage: {plan.storage}</div>
+                  <div>Bandwidth: {plan.bandwidth}</div>
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button className="w-full" variant={plan.name === 'Pro' ? 'default' : 'outline'}>
+                  {plan.cta}
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
     </div>
-  );
+  )
 }
