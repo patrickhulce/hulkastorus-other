@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function BrowsePage() {
   return (
     <div className="space-y-6">
@@ -50,9 +52,9 @@ export default function BrowsePage() {
                 <td className="p-4">
                   <div className="flex items-center space-x-3">
                     <span className="text-lg">📄</span>
-                    <a href="/app/browse/model.ckpt" className="font-medium hover:text-primary">
+                    <Link href="/app/browse/model.ckpt" className="font-medium hover:text-primary">
                       model.ckpt
-                    </a>
+                    </Link>
                   </div>
                 </td>
                 <td className="p-4 text-sm text-muted-foreground">2.1 GB</td>
@@ -86,9 +88,9 @@ export default function BrowsePage() {
                 <td className="p-4">
                   <div className="flex items-center space-x-3">
                     <span className="text-lg">📁</span>
-                    <a href="/app/browse/images" className="font-medium hover:text-primary">
+                    <Link href="/app/browse/images" className="font-medium hover:text-primary">
                       images/
-                    </a>
+                    </Link>
                   </div>
                 </td>
                 <td className="p-4 text-sm text-muted-foreground">—</td>

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
@@ -10,9 +12,9 @@ export default function LoginPage() {
             </div>
             <span className="font-bold text-xl">Hulkastorus</span>
           </div>
-          <a href="/" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
             ← Back to Home
-          </a>
+          </Link>
         </div>
 
         {/* Login Form */}
@@ -60,17 +62,17 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 text-center space-y-2">
-            <a
+            <Link
               href="/reset-password"
               className="block text-sm text-muted-foreground hover:text-foreground"
             >
               Forgot your password?
-            </a>
+            </Link>
             <p className="text-sm text-muted-foreground">
-              Don't have an account?{" "}
-              <a href="/register" className="text-primary hover:underline">
+              Don&apos;t have an account?{" "}
+              <Link href="/register" className="text-primary hover:underline">
                 Sign up →
-              </a>
+              </Link>
             </p>
           </div>
         </div>

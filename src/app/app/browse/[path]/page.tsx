@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface BrowsePathPageProps {
   params: {
     path: string;
@@ -18,21 +20,21 @@ export default function BrowsePathPage({params}: BrowsePathPageProps) {
           <h1 className="text-3xl font-bold">Browse Files</h1>
           <div className="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
             <span>📁</span>
-            <a href="/app/browse" className="hover:text-foreground">
+            <Link href="/app/browse" className="hover:text-foreground">
               /
-            </a>
+            </Link>
             {pathSegments.map((segment, index) => (
               <span key={index}>
                 <span className="mx-1">/</span>
                 {index === pathSegments.length - 1 ? (
                   <span>{segment}</span>
                 ) : (
-                  <a
+                  <Link
                     href={`/app/browse/${pathSegments.slice(0, index + 1).join("/")}`}
                     className="hover:text-foreground"
                   >
                     {segment}
-                  </a>
+                  </Link>
                 )}
               </span>
             ))}
@@ -96,12 +98,12 @@ export default function BrowsePathPage({params}: BrowsePathPageProps) {
                 <td className="p-4">
                   <div className="flex items-center space-x-3">
                     <span className="text-lg">📁</span>
-                    <a
+                    <Link
                       href={`/app/browse/${decodedPath}/thumbnails`}
                       className="font-medium hover:text-primary"
                     >
                       thumbnails/
-                    </a>
+                    </Link>
                   </div>
                 </td>
                 <td className="p-4 text-sm text-muted-foreground">—</td>

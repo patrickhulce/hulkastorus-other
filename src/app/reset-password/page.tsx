@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
@@ -10,9 +12,9 @@ export default function ResetPasswordPage() {
             </div>
             <span className="font-bold text-xl">Hulkastorus</span>
           </div>
-          <a href="/" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
             ← Back to Home
-          </a>
+          </Link>
         </div>
 
         {/* Reset Password Form */}
@@ -76,9 +78,9 @@ export default function ResetPasswordPage() {
           <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
               Remember your password?{" "}
-              <a href="/login" className="text-primary hover:underline">
+              <Link href="/login" className="text-primary hover:underline">
                 Log in →
-              </a>
+              </Link>
             </p>
           </div>
         </div>

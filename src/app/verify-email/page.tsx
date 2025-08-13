@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface VerifyEmailPageProps {
   searchParams: {
     token?: string;
@@ -28,12 +30,12 @@ export default function VerifyEmailPage({searchParams}: VerifyEmailPageProps) {
               Your email address has been successfully verified. You can now access all features of
               Hulkastorus.
             </p>
-            <a
+            <Link
               href="/app/dashboard"
               className="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors"
             >
               Go to Dashboard
-            </a>
+            </Link>
           </div>
         ) : (
           <div className="bg-card border rounded-lg p-8 text-center">
@@ -43,19 +45,19 @@ export default function VerifyEmailPage({searchParams}: VerifyEmailPageProps) {
               The verification link is invalid or has expired. Please request a new verification
               email.
             </p>
-            <a
+            <Link
               href="/login"
               className="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors"
             >
               Back to Login
-            </a>
+            </Link>
           </div>
         )}
 
         <div className="mt-8 text-center">
-          <a href="/" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

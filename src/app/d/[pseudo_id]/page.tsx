@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface PublicDownloadPageProps {
   params: {
     pseudo_id: string;
@@ -42,9 +44,9 @@ export default function PublicDownloadPage({params, searchParams}: PublicDownloa
         </div>
 
         <div className="mt-8 text-center">
-          <a href="/" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
             ← Back to Hulkastorus
-          </a>
+          </Link>
         </div>
       </div>
     </div>

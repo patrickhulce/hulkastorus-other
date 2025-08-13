@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function DocsPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -11,7 +13,9 @@ export default function DocsPage() {
             <span className="font-bold text-xl">Hulkastorus</span>
           </div>
           <div className="flex items-center space-x-4">
-            <a href="/" className="text-muted-foreground hover:text-foreground">← Back to Home</a>
+            <Link href="/" className="text-muted-foreground hover:text-foreground">
+              ← Back to Home
+            </Link>
           </div>
         </div>
       </nav>
@@ -23,7 +27,8 @@ export default function DocsPage() {
 
           <div className="prose prose-lg max-w-none">
             <p className="text-xl text-muted-foreground mb-8">
-              Welcome to the Hulkastorus documentation. Learn how to use our dev-friendly cloud storage service.
+              Welcome to the Hulkastorus documentation. Learn how to use our dev-friendly cloud
+              storage service.
             </p>
 
             <h2 className="text-2xl font-semibold mt-12 mb-6">Quick Start</h2>
@@ -97,9 +102,9 @@ Content-Type: application/json
                 <p className="text-sm text-muted-foreground mb-4">
                   Generate API keys in your dashboard for programmatic access.
                 </p>
-                <a href="/app/settings" className="text-primary hover:underline text-sm">
+                <Link href="/app/settings" className="text-primary hover:underline text-sm">
                   Manage API Keys →
-                </a>
+                </Link>
               </div>
 
               <div className="border rounded-lg p-6">
@@ -107,9 +112,9 @@ Content-Type: application/json
                 <p className="text-sm text-muted-foreground mb-4">
                   Use GitHub SSO for seamless authentication in CI/CD pipelines.
                 </p>
-                <a href="/login" className="text-primary hover:underline text-sm">
+                <Link href="/login" className="text-primary hover:underline text-sm">
                   Sign in with GitHub →
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -145,7 +150,7 @@ with open('model.ckpt', 'rb') as f:
   run: |
     hulk put dist/app.zip --expires 30d
   env:
-    HULKASTORUS_API_KEY: ${{ secrets.HULKASTORUS_API_KEY }}`}</code>
+    HULKASTORUS_API_KEY: \${{ secrets.HULKASTORUS_API_KEY }}`}</code>
                 </pre>
               </div>
             </div>

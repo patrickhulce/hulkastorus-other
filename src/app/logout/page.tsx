@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function LogoutPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
@@ -13,15 +15,15 @@ export default function LogoutPage() {
         </div>
 
         <div className="space-y-3">
-          <a
+          <Link
             href="/login"
             className="block bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors"
           >
             Log In Again
-          </a>
-          <a href="/" className="block text-muted-foreground hover:text-foreground">
+          </Link>
+          <Link href="/" className="block text-muted-foreground hover:text-foreground">
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

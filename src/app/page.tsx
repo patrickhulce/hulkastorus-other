@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -13,21 +13,21 @@ export default function Home() {
             <span className="font-bold text-xl">Hulkastorus</span>
           </div>
           <div className="flex items-center space-x-4">
-            <a href="/docs" className="text-muted-foreground hover:text-foreground">
+            <Link href="/docs" className="text-muted-foreground hover:text-foreground">
               Docs
-            </a>
+            </Link>
             <a href="#" className="text-muted-foreground hover:text-foreground">
               Pricing
             </a>
-            <a href="/login" className="text-muted-foreground hover:text-foreground">
+            <Link href="/login" className="text-muted-foreground hover:text-foreground">
               Login
-            </a>
-            <a
+            </Link>
+            <Link
               href="/register"
               className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90"
             >
               Get Beta
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
@@ -42,18 +42,18 @@ export default function Home() {
             Instant public URLs & frictionless CLI / Python uploads — minus the SDK bloat.
           </p>
           <div className="flex gap-4 justify-center">
-            <a
+            <Link
               href="/register"
               className="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90"
             >
               Request an Invite
-            </a>
-            <a
+            </Link>
+            <Link
               href="/docs"
               className="border border-input bg-background px-6 py-3 rounded-lg hover:bg-accent"
             >
               Read the Docs
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -113,12 +113,12 @@ export default function Home() {
                 <li>50 GB/mo bandwidth</li>
                 <li>Community support</li>
               </ul>
-              <a
+              <Link
                 href="/register"
                 className="block mt-4 bg-primary text-primary-foreground text-center py-2 rounded-lg hover:bg-primary/90"
               >
                 Get Free
-              </a>
+              </Link>
             </div>
             <div className="border rounded-lg p-6 border-primary">
               <h3 className="font-semibold mb-2">Pro</h3>
@@ -130,12 +130,12 @@ export default function Home() {
                 <li>1 TB/mo bandwidth</li>
                 <li>24h SLA support</li>
               </ul>
-              <a
+              <Link
                 href="/register"
                 className="block mt-4 bg-primary text-primary-foreground text-center py-2 rounded-lg hover:bg-primary/90"
               >
                 Join Waitlist
-              </a>
+              </Link>
             </div>
             <div className="border rounded-lg p-6">
               <h3 className="font-semibold mb-2">Tres Commas</h3>
