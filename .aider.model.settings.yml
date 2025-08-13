@@ -1,0 +1,5 @@
+- name: openrouter/deepseek/deepseek-r1:free
+  extra_params:
+    extra_body:
+      provider:
+        allow_fallbacks: false

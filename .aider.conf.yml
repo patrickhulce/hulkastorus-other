@@ -1,0 +1,6 @@
+model: openrouter/deepseek/deepseek-r1:free
+gitignore: false
+read:
+  - AGENTS.md
+  - ARCHITECTURE.md
+  - PRODUCT.md
