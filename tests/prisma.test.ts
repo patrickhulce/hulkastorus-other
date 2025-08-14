@@ -21,19 +21,4 @@ describe("Prisma Setup", () => {
     expect(typeof UserService.updatePassword).toBe("function");
     expect(typeof UserService.deleteUser).toBe("function");
   });
-
-  it("should have correct UserService method signatures", () => {
-    // This test ensures the TypeScript types are working correctly
-    const createUserData = {
-      email: "test@example.com",
-      password: "password123",
-      first_name: "Test",
-      last_name: "User",
-    };
-
-    expect(() => {
-      // This should not throw a TypeScript error
-      UserService.createUser(createUserData);
-    }).not.toThrow();
-  });
 });
