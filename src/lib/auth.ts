@@ -1,8 +1,9 @@
 import CredentialsProvider from "next-auth/providers/credentials";
 import {prisma} from "./db";
 import bcrypt from "bcryptjs";
+import {NextAuthOptions} from "next-auth";
 
-export const authOptions: any = {
+export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -47,23 +48,23 @@ export const authOptions: any = {
     strategy: "jwt",
   },
   callbacks: {
-    async jwt({token, user}: any) {
+    async jwt({token, user}) {
       if (user) {
         token.id = user.id;
-        token.isEmailVerified = user.isEmailVerified;
+        token.isEmailVerified = "emailVerified" in user ? !!user.emailVerified : false;
       }
       return token;
     },
-    async session({session, token}: any) {
-      if (token) {
-        session.user.id = token.id as string;
-        session.user.isEmailVerified = token.isEmailVerified as boolean;
+    async session({session, token}) {
+      if (token && session.user) {
+        session.user.name = token.id as string;
       }
       return session;
     },
   },
   pages: {
     signIn: "/login",
-    signUp: "/register",
+    signOut: "/logout",
+    newUser: "/register",
   },
 };

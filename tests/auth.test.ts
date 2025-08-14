@@ -1,10 +1,8 @@
-import {describe, it, expect, beforeAll, afterAll} from "@jest/globals";
 import {prisma} from "../src/lib/db";
 import bcrypt from "bcryptjs";
 
 describe("Authentication", () => {
   beforeAll(async () => {
-    // Clean up any existing test data
     await prisma.user.deleteMany({
       where: {
         email: {
@@ -15,7 +13,6 @@ describe("Authentication", () => {
   });
 
   afterAll(async () => {
-    // Clean up test data
     await prisma.user.deleteMany({
       where: {
         email: {
@@ -61,8 +58,7 @@ describe("Authentication", () => {
         },
       });
 
-      // Then try to create another user with the same email
-      try {
+      await expect(async () => {
         await prisma.user.create({
           data: {
             email: "test2@example.com",
@@ -73,11 +69,7 @@ describe("Authentication", () => {
             is_email_verified: false,
           },
         });
-        // If we get here, the test should fail
-        expect(true).toBe(false);
-      } catch (error: any) {
-        expect(error.message).toContain("Unique constraint");
-      }
+      }).rejects.toThrow(/Unique constraint failed/);
     });
   });
 
