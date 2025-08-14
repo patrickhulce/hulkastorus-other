@@ -10,10 +10,10 @@
     - [x] Implement basic e2e test harness with playwright
     - [x] Add GitHub Actions workflow for CI/CD
     - [x] Implement homepage
-    - [ ] Implement app shell UI layout (dummy content for now)
+    - [x] Implement app shell UI layout (dummy content for now)
 - [ ] User Functionality (Basic)
-    - [ ] Create Neon database
-    - [ ] Add Prisma configuration with a basic user model
+    - [x] Create Neon database
+    - [x] Add Prisma configuration with a basic user model
     - [ ] Implement barebones user creation/deletion API routes (unprotected, no validation, no email verification)
     - [ ] Implement /register, /login, /logout pages
     - [ ] Add NextAuth configuration and protect existing pages/routes

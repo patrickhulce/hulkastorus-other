@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid()) @map("id")
+  email             String   @unique
+  password          String
+  first_name        String?
+  last_name         String?
+  invite_code       String?
+  is_email_verified Boolean  @default(false)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  // Relations
+  directories Directory[]
+  files       File[]
+  api_keys    ApiKey[]
+
+  @@map("users")
+}
+
+model Directory {
+  id                        String   @id @default(cuid()) @map("id")
+  user_id                   String
+  parent_id                 String?
+  full_path                 String
+  default_expiration_policy String   @default("infinite") // infinite | 180d | 90d | 30d | 14d | 7d | 3d | 2d | 1d
+  default_permissions       String   @default("private") // public | private | inherit
+  created_at                DateTime @default(now())
+  updated_at                DateTime @updatedAt
+
+  // Relations
+  user      User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  parent    Directory?  @relation("DirectoryHierarchy", fields: [parent_id], references: [id])
+  children  Directory[] @relation("DirectoryHierarchy")
+  files     File[]
+
+  @@unique([user_id, full_path])
+  @@map("directories")
+}
+
+model File {
+  id                String   @id @default(cuid()) @map("id")
+  user_id           String
+  directory_id      String
+  status            String   @default("reserved") // reserved | uploaded | validated | failed | expired
+  r2_locator        String
+  expiration_policy String   @default("infinite") // infinite | 180d | 90d | 30d | 14d | 7d | 3d | 2d | 1d
+  full_path         String
+  filename          String
+  mime_type         String?
+  size_bytes        Int
+  permissions       String   @default("private") // public | private | inherit
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+  expires_at        DateTime?
+
+  // Relations
+  user      User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  directory Directory @relation(fields: [directory_id], references: [id], onDelete: Cascade)
+
+  @@map("files")
+}
+
+model ApiKey {
+  id          String   @id @default(cuid()) @map("id")
+  user_id     String
+  label       String
+  key         String   @unique
+  permissions String   @default("read") // read | write | all
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("api_keys")
+}

@@ -20,7 +20,7 @@ export default function SettingsPage() {
                 id="firstName"
                 name="firstName"
                 defaultValue="Patrick"
-                className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               />
             </div>
             <div>
@@ -32,7 +32,7 @@ export default function SettingsPage() {
                 id="lastName"
                 name="lastName"
                 defaultValue="Hulce"
-                className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               />
             </div>
           </div>
@@ -46,14 +46,17 @@ export default function SettingsPage() {
                 id="email"
                 name="email"
                 defaultValue="patrick@example.com"
-                className="flex-1 px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                className="flex-1 px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               />
-              <span className="text-sm text-green-600">✓ verified</span>
+              <span className="text-sm text-green-600 flex items-center">
+                <span className="w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                verified
+              </span>
             </div>
           </div>
           <button
             type="submit"
-            className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors"
+            className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors text-sm"
           >
             Update Profile
           </button>
@@ -72,7 +75,7 @@ export default function SettingsPage() {
               type="password"
               id="currentPassword"
               name="currentPassword"
-              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               placeholder="Enter your current password"
             />
           </div>
@@ -84,7 +87,7 @@ export default function SettingsPage() {
               type="password"
               id="newPassword"
               name="newPassword"
-              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               placeholder="Enter your new password"
             />
           </div>
@@ -96,13 +99,13 @@ export default function SettingsPage() {
               type="password"
               id="confirmNewPassword"
               name="confirmNewPassword"
-              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
               placeholder="Confirm your new password"
             />
           </div>
           <button
             type="submit"
-            className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors"
+            className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors text-sm"
           >
             Reset Password
           </button>
@@ -112,24 +115,28 @@ export default function SettingsPage() {
       {/* API Keys Section */}
       <div className="bg-card border rounded-lg p-6">
         <h2 className="text-xl font-semibold mb-6">API Keys</h2>
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid lg:grid-cols-2 gap-6">
           {/* Existing Keys */}
           <div>
             <h3 className="font-medium mb-4">Existing Keys</h3>
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div className="flex items-center justify-between p-3 bg-muted rounded-lg hover:bg-muted/80 transition-colors">
                 <div>
-                  <p className="font-medium">default-cli</p>
-                  <p className="text-sm text-muted-foreground">Last used: 2 hours ago</p>
+                  <p className="font-medium text-sm">default-cli</p>
+                  <p className="text-xs text-muted-foreground">Last used: 2 hours ago</p>
                 </div>
-                <button className="text-red-600 hover:text-red-700 text-sm">Delete</button>
+                <button className="text-red-600 hover:text-red-700 text-sm transition-colors">
+                  Delete
+                </button>
               </div>
-              <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div className="flex items-center justify-between p-3 bg-muted rounded-lg hover:bg-muted/80 transition-colors">
                 <div>
-                  <p className="font-medium">datasets-svc</p>
-                  <p className="text-sm text-muted-foreground">Last used: never</p>
+                  <p className="font-medium text-sm">datasets-svc</p>
+                  <p className="text-xs text-muted-foreground">Last used: never</p>
                 </div>
-                <button className="text-red-600 hover:text-red-700 text-sm">Delete</button>
+                <button className="text-red-600 hover:text-red-700 text-sm transition-colors">
+                  Delete
+                </button>
               </div>
             </div>
           </div>
@@ -146,7 +153,7 @@ export default function SettingsPage() {
                   type="text"
                   id="keyLabel"
                   name="keyLabel"
-                  className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-colors"
                   placeholder="e.g., production-api"
                 />
               </div>
@@ -154,18 +161,18 @@ export default function SettingsPage() {
                 <label className="block text-sm font-medium mb-2">Permissions</label>
                 <div className="space-y-2">
                   <label className="flex items-center space-x-2">
-                    <input type="checkbox" className="rounded" />
+                    <input type="checkbox" className="rounded border-input focus:ring-primary" />
                     <span className="text-sm">Read</span>
                   </label>
                   <label className="flex items-center space-x-2">
-                    <input type="checkbox" className="rounded" />
+                    <input type="checkbox" className="rounded border-input focus:ring-primary" />
                     <span className="text-sm">Write</span>
                   </label>
                 </div>
               </div>
               <button
                 type="submit"
-                className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors"
+                className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors text-sm"
               >
                 ➕ Generate & Copy
               </button>
@@ -184,7 +191,7 @@ export default function SettingsPage() {
               This action cannot be undone. This will permanently delete your account and remove all
               your data.
             </p>
-            <button className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+            <button className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors text-sm">
               🔥 Delete Account
             </button>
           </div>
